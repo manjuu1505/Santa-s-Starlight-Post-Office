@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santa’s Starlight Post Office • 3D Tales &amp; DigiCam Booth</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: '#0B1021',
+            twilight: '#141B34',
+            plum: '#261C3B',
+            vanilla: '#FFFDF9',
+            mint: '#E3F8F1',
+            mintDeep: '#1E6B52',
+            coral: '#E63946',
+            coralDark: '#C82835',
+            gingerbread: '#8D5524',
+            gold: '#F4A261',
+            champagne: '#E9C46A',
+            cocoa: '#3B2314',
+            cocoaSoft: '#6E4730',
+            parchment: '#FDF6E7',
+          },
+          fontFamily: {
+            display: ['Fredoka', 'cursive', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            digi: ['VT323', 'monospace'],
+          },
+          boxShadow: {
+            candy: '0 12px 32px -6px rgba(0, 0, 0, 0.55)',
+            pill: '0 3px 0 #9E1B24',
+            glow: '0 0 20px rgba(233, 196, 106, 0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================================
+       1. NIGHT-MODE ONLY STARLIGHT CANDY-SHOP SHELL
+       ========================================================================= */
+    html, body {
+      height: 100dvh;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 0%, #1E2749 0%, #0E1428 52%, #070B17 100%);
+      color: #FFFDF9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', cursive, sans-serif;
+    }
+
+    /* Peppermint Candy-Cane Ribbon */
+    .candy-ribbon {
+      background: repeating-linear-gradient(
+        -45deg,
+        #E63946,
+        #E63946 12px,
+        #FFFDF9 12px,
+        #FFFDF9 24px,
+        #2A9D8F 24px,
+        #2A9D8F 36px,
+        #FFFDF9 36px,
+        #FFFDF9 48px
+      );
+    }
+
+    /* Scalloped Candy-Shop Awning */
+    .candy-awning {
+      background-image: radial-gradient(circle at 14px 0, #E63946 13px, transparent 14px),
+                        radial-gradient(circle at 42px 0, #FFFDF9 13px, transparent 14px);
+      background-size: 56px 14px;
+      background-repeat: repeat-x;
+      height: 14px;
+    }
+
+    /* Night Glass Panels */
+    .night-glass {
+      background: rgba(20, 27, 52, 0.84);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(233, 196, 106, 0.28);
+    }
+
+    /* Candy-Cane Voice Microphone Button */
+    .candy-mic-btn {
+      background: repeating-linear-gradient(
+        -45deg,
+        #E63946,
+        #E63946 6px,
+        #FFFFFF 6px,
+        #FFFFFF 12px
+      );
+      border: 2.5px solid #E9C46A;
+    }
+
+    @keyframes goldenPulse {
+      0% { box-shadow: 0 0 0 0 rgba(244, 162, 97, 0.9); transform: scale(1); }
+      50% { box-shadow: 0 0 0 14px rgba(244, 162, 97, 0); transform: scale(1.07); }
+      100% { box-shadow: 0 0 0 0 rgba(244, 162, 97, 0); transform: scale(1); }
+    }
+    .mic-listening {
+      animation: goldenPulse 1.2s infinite ease-in-out;
+    }
+
+    @keyframes candyShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .shake-input {
+      animation: candyShake 0.4s ease-in-out;
+      border-color: #E63946 !important;
+    }
+
+    /* Santa Mascot & Voice Equalizer Animations */
+    @keyframes santaBob {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-3px) rotate(1.5deg); }
+    }
+    @keyframes santaSpeak {
+      0%, 100% { transform: scale(1) rotate(-1deg); filter: drop-shadow(0 0 10px rgba(233, 196, 106, 0.75)); }
+      50% { transform: scale(1.07) rotate(1.5deg); filter: drop-shadow(0 0 18px rgba(230, 57, 70, 0.85)); }
+    }
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    .santa-idle { animation: santaBob 3.4s ease-in-out infinite; }
+    .santa-speaking { animation: santaSpeak 0.6s ease-in-out infinite; }
+    .eq-bar { animation: eqBounce 0.55s ease-in-out infinite; }
+    .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.1s; }
+
+    /* DigiCam CRT Scanline & Flash */
+    .digicam-screen {
+      background-image: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.04));
+      background-size: 100% 3px, 6px 100%;
+    }
+    @keyframes cameraFlash {
+      0% { opacity: 0.95; }
+      100% { opacity: 0; }
+    }
+    .flash-active {
+      animation: cameraFlash 0.45s ease-out forwards;
+    }
+
+    /* Custom Scrollbar */
+    .chat-scroll::-webkit-scrollbar { width: 7px; }
+    .chat-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); border-radius: 999px; }
+    .chat-scroll::-webkit-scrollbar-thumb { background: rgba(233, 196, 106, 0.35); border-radius: 999px; }
+    .chat-scroll::-webkit-scrollbar-thumb:hover { background: rgba(230, 57, 70, 0.75); }
+
+    @keyframes msgPop {
+      0% { opacity: 0; transform: translateY(10px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .msg-pop { animation: msgPop 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  </style>
+</head>
+<body class="selection:bg-coral selection:text-white">
+
+  <!-- Interactive Starlight, Aurora & Peppermint Snow Canvas -->
+  <canvas id="bgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- =========================================================================
+       TOP HEADER: Midnight Candy Awning + Navigation Tabs (Post Office / Tales / DigiCam)
+       ========================================================================= -->
+  <header class="shrink-0 relative z-20">
+    <div class="h-2 w-full candy-ribbon"></div>
+    <div class="w-full candy-awning opacity-90"></div>
+
+    <div class="night-glass border-b border-champagne/25 px-3 sm:px-6 py-2">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+
+        <!-- Left: Santa Post-Master Identity + Live Voice Indicator -->
+        <div class="flex items-center gap-3">
+          <div id="santaMascot" class="santa-idle shrink-0 w-12 h-12 rounded-2xl bg-gradient-to-b from-plum to-midnight border-2 border-champagne/60 p-1 shadow-glow">
+            <svg viewBox="0 0 140 140" class="w-full h-full overflow-visible" aria-label="Santa Claus Post-Master">
+              <circle cx="70" cy="72" r="56" fill="#E9C46A" opacity="0.22" />
+              <path d="M36 52 C40 16, 98 12, 114 44 C120 54, 125 62, 122 68 C114 66, 106 54, 102 48 Z" fill="#E63946" stroke="#1E142B" stroke-width="3.5" stroke-linejoin="round"/>
+              <circle cx="123" cy="68" r="10" fill="#FFFDF9" stroke="#1E142B" stroke-width="3.5"/>
+              <circle cx="70" cy="72" r="32" fill="#FFD6BA" stroke="#1E142B" stroke-width="3.5"/>
+              <ellipse cx="51" cy="77" rx="6.5" ry="4" fill="#E63946" opacity="0.5"/>
+              <ellipse cx="89" cy="77" rx="6.5" ry="4" fill="#E63946" opacity="0.5"/>
+              <rect x="33" y="43" width="74" height="15" rx="7.5" fill="#FFFDF9" stroke="#1E142B" stroke-width="3.5"/>
+              <circle cx="57" cy="68" r="3.8" fill="#1E142B"/>
+              <circle cx="83" cy="68" r="3.8" fill="#1E142B"/>
+              <circle cx="57" cy="68" r="9.5" fill="rgba(227,248,241,0.25)" stroke="#E9C46A" stroke-width="3"/>
+              <circle cx="83" cy="68" r="9.5" fill="rgba(227,248,241,0.25)" stroke="#E9C46A" stroke-width="3"/>
+              <line x1="66.5" y1="68" x2="73.5" y2="68" stroke="#E9C46A" stroke-width="3"/>
+              <path d="M38 74 C34 98, 48 118, 70 118 C92 118, 106 98, 102 74 C96 84, 84 86, 70 86 C56 86, 44 84, 38 74 Z" fill="#FFFDF9" stroke="#1E142B" stroke-width="3.5" stroke-linejoin="round"/>
+              <circle cx="70" cy="75" r="5" fill="#E63946" stroke="#1E142B" stroke-width="2.5"/>
+              <path d="M70 81 C61 77, 49 81, 47 89 C55 91, 64 88, 70 83 C76 88, 85 91, 93 89 C91 81, 79 77, 70 81 Z" fill="#FFFFFF" stroke="#1E142B" stroke-width="2.8" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-base sm:text-lg font-bold text-vanilla leading-tight tracking-wide">Santa’s Starlight Post Office</h1>
+              <span id="countdownText" class="inline-flex items-center gap-1 bg-coral text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">
+                🎄 Loading...
+              </span>
+              <!-- Santa Voice Equalizer Pill -->
+              <div id="santaVoiceEq" class="hidden items-center gap-1 bg-champagne/20 border border-champagne/60 text-champagne text-[10px] font-bold px-2 py-0.5 rounded-full">
+                <span>🎅 Speaking</span>
+                <span class="inline-flex items-end gap-0.5 h-3.5">
+                  <span class="eq-bar w-0.5 bg-champagne rounded-full"></span>
+                  <span class="eq-bar w-0.5 bg-coral rounded-full"></span>
+                  <span class="eq-bar w-0.5 bg-champagne rounded-full"></span>
+                  <span class="eq-bar w-0.5 bg-emerald-300 rounded-full"></span>
+                </span>
+              </div>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-300 flex items-center gap-2 mt-0.5">
+              <span>🌙 Midnight North Pole Edition • Ask anything, snap a DigiCam strip, or hear 3D tales!</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Feature Navigation & Sound Controls -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <!-- View Switcher: Post Office Chat vs 3D North Pole Tales -->
+          <div class="inline-flex rounded-xl bg-midnight/90 p-1 border border-champagne/30">
+            <button id="tabChatBtn" type="button"
+              class="px-3 py-1 rounded-lg text-xs font-bold bg-coral text-white shadow-xs transition">
+              📮 Post Office
+            </button>
+            <button id="tabTalesBtn" type="button"
+              class="px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">
+              📖 3D North Pole Tales
+            </button>
+          </div>
+
+          <!-- DigiCam Christmas Photobooth Icon Button -->
+          <button id="openPhotoboothBtn" type="button" title="Open Christmas DigiCam Photobooth"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 border-champagne/70 bg-gradient-to-r from-plum to-twilight hover:from-coral hover:to-coralDark text-champagne hover:text-white text-xs font-bold shadow-glow transition active:scale-95">
+            <span class="text-sm">📸</span>
+            <span>DigiCam Booth</span>
+          </button>
+
+          <!-- Santa Voice & Sleigh Bells Toggle -->
+          <button id="soundToggleBtn" type="button" title="Toggle Santa's warm voice and sleigh bells"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-emerald-400/40 bg-emerald-950/70 hover:bg-emerald-900 text-emerald-200 text-xs font-bold transition active:scale-95">
+            <span id="soundIcon">🔔</span>
+            <span id="soundText">Santa Voice: On</span>
+          </button>
+
+          <!-- New Chat Reset -->
+          <button id="resetChatBtn" type="button" title="Start a fresh wish thread"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-600 bg-midnight/80 hover:bg-slate-800 text-slate-200 text-xs font-bold transition active:scale-95">
+            <span>🔄</span>
+            <span class="hidden sm:inline">Reset</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       VIEW 1: SANTA'S MIDNIGHT POST OFFICE (CHAT + REAL-LIFE Q&A)
+       ========================================================================= -->
+  <main id="chatView" class="flex-1 min-h-0 relative z-10 max-w-6xl w-full mx-auto px-3 sm:px-6 py-2.5 flex flex-col gap-2">
+
+    <!-- Interactive Starlight Candy Counter -->
+    <div class="shrink-0 night-glass rounded-2xl px-3.5 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs shadow-candy">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-display font-bold text-champagne">🍬 Midnight Counter:</span>
+        <button id="candyJarBtn" type="button"
+          class="inline-flex items-center gap-1 bg-coral/25 hover:bg-coral/40 text-rose-200 font-bold px-2.5 py-0.5 rounded-full border border-coral/50 transition active:scale-95">
+          <span>🍭</span>
+          <span>Magic Candy (<span id="candyCount">0</span>)</span>
+        </button>
+        <button id="musicBoxBtn" type="button"
+          class="inline-flex items-center gap-1 bg-emerald-900/60 hover:bg-emerald-800/80 text-emerald-200 font-bold px-2.5 py-0.5 rounded-full border border-emerald-400/40 transition">
+          <span id="musicBoxIcon">🎶</span>
+          <span id="musicBoxLabel">Jingle Box: Off</span>
+        </button>
+        <button id="quickTalesShortcutBtn" type="button"
+          class="inline-flex items-center gap-1 bg-indigo-900/70 hover:bg-indigo-800 text-indigo-200 font-bold px-2.5 py-0.5 rounded-full border border-indigo-400/40 transition">
+          <span>🦌</span>
+          <span>Watch 3D Santa &amp; Tales</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span class="bg-champagne/20 text-champagne font-bold px-2.5 py-0.5 rounded-full border border-champagne/40">
+          🏅 Nice Points: <span id="niceCountText">1</span>
+        </span>
+        <span class="hidden sm:inline bg-slate-800/90 text-slate-300 font-semibold px-2.5 py-0.5 rounded-full border border-slate-600">
+          💬 <span id="memoryTurnCount">0</span> turns remembered
+        </span>
+      </div>
+    </div>
+
+    <!-- Scrollable Chat Stream -->
+    <div id="chatFeed" class="chat-scroll flex-1 min-h-0 overflow-y-auto night-glass rounded-3xl shadow-candy p-4 sm:p-5 flex flex-col gap-3.5">
+      <!-- Populated on load -->
+    </div>
+
+    <!-- Thinking Indicator -->
+    <div id="thinkingIndicator" class="hidden bg-emerald-950/90 border border-emerald-400/40 text-emerald-200 rounded-2xl px-4 py-2 text-xs font-bold items-center gap-2">
+      <span class="animate-bounce text-base">🎅</span>
+      <span>Santa is consulting his Starlight Almanac and preparing a warm, encouraging answer...</span>
+    </div>
+
+    <!-- Bottom Composer & Real-Life Topic Categories -->
+    <footer class="shrink-0 night-glass rounded-3xl p-3 shadow-candy space-y-2">
+      <!-- Topic Pills -->
+      <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Santa Topics">
+        <button type="button" data-mode="reallife"
+          class="mode-pill inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold border-2 border-champagne bg-coral text-white shadow-pill transition">
+          <span>🌍</span><span>Real-Life Q&amp;A</span>
+        </button>
+        <button type="button" data-mode="gifts"
+          class="mode-pill inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold border border-slate-600 bg-midnight/80 hover:bg-slate-800 text-slate-200 transition">
+          <span>🎁</span><span>Gifts &amp; Budget</span>
+        </button>
+        <button type="button" data-mode="productivity"
+          class="mode-pill inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold border border-slate-600 bg-midnight/80 hover:bg-slate-800 text-slate-200 transition">
+          <span>📅</span><span>Study &amp; Goals</span>
+        </button>
+        <button type="button" data-mode="science"
+          class="mode-pill inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold border border-slate-600 bg-midnight/80 hover:bg-slate-800 text-slate-200 transition">
+          <span>🔭</span><span>Science &amp; Space</span>
+        </button>
+        <button type="button" data-mode="writing"
+          class="mode-pill inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold border border-slate-600 bg-midnight/80 hover:bg-slate-800 text-slate-200 transition">
+          <span>✍️</span><span>Holiday Cards</span>
+        </button>
+        <button type="button" data-mode="nice"
+          class="mode-pill inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold border border-slate-600 bg-midnight/80 hover:bg-slate-800 text-slate-200 transition">
+          <span>🌟</span><span>Life Advice &amp; Nice Check</span>
+        </button>
+      </div>
+
+      <!-- Quick Curiosity Prompts -->
+      <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+        <span class="font-extrabold uppercase tracking-wider text-champagne mr-0.5">✨ Try Asking:</span>
+        <button type="button" data-demo="auroras"
+          class="demo-chip font-bold bg-indigo-950/90 hover:bg-indigo-900 text-indigo-200 border border-indigo-400/40 px-2.5 py-0.5 rounded-full transition active:scale-95">
+          🌌 How do Northern Lights work?
+        </button>
+        <button type="button" data-demo="stress"
+          class="demo-chip font-bold bg-emerald-950/90 hover:bg-emerald-900 text-emerald-200 border border-emerald-400/40 px-2.5 py-0.5 rounded-full transition active:scale-95">
+          💪 How to beat exam stress?
+        </button>
+        <button type="button" data-demo="gifts"
+          class="demo-chip font-bold bg-rose-950/90 hover:bg-rose-900 text-rose-200 border border-rose-400/40 px-2.5 py-0.5 rounded-full transition active:scale-95">
+          🎁 3 quiet gifts under ₹1,500
+        </button>
+        <button type="button" data-demo="math"
+          class="demo-chip font-bold bg-amber-950/90 hover:bg-amber-900 text-amber-200 border border-amber-400/40 px-2.5 py-0.5 rounded-full transition active:scale-95">
+          🧮 Sleigh speed &amp; time zones
+        </button>
+      </div>
+
+      <!-- Live Voice Banner -->
+      <div id="voiceStatusBanner" class="hidden items-center justify-between bg-champagne/20 border border-champagne text-champagne text-xs font-semibold px-3 py-1.5 rounded-xl">
+        <span id="voiceStatusText">🎙️ Listening... speak your question or wish!</span>
+        <button type="button" id="stopVoiceBtn" class="text-coral underline font-bold ml-2">Stop</button>
+      </div>
+
+      <!-- Input Row -->
+      <form id="wishForm" class="flex items-center gap-2">
+        <button id="micBtn" type="button" title="Speak to Santa"
+          class="candy-mic-btn shrink-0 w-11 h-11 rounded-2xl flex items-center justify-center shadow-glow hover:scale-105 transition">
+          <span class="bg-midnight/95 rounded-full w-7 h-7 flex items-center justify-center text-champagne text-sm">
+            🎤
+          </span>
+        </button>
+
+        <input id="wishInput" type="text" autocomplete="off"
+          placeholder="Ask Santa any real-life question, science mystery, study tip, or holiday wish..."
+          class="flex-1 bg-midnight/90 border-2 border-slate-600 focus:border-champagne rounded-2xl px-3.5 py-2.5 text-sm text-vanilla placeholder-slate-400 outline-none transition" />
+
+        <button id="sendBtn" type="submit"
+          class="shrink-0 inline-flex items-center gap-1.5 bg-coral hover:bg-coralDark text-white font-display font-semibold text-sm px-4 sm:px-5 py-2.5 rounded-2xl border-2 border-champagne shadow-pill active:translate-y-0.5 transition">
+          <span>Ask Santa</span>
+          <span>✨</span>
+        </button>
+      </form>
+    </footer>
+  </main>
+
+  <!-- =========================================================================
+       VIEW 2: 3D NORTH POLE TALES THEATER (3D SANTA WAVING/SLEEPING + REINDEER + STORIES)
+       ========================================================================= -->
+  <section id="talesView" class="hidden flex-1 min-h-0 relative z-10 max-w-6xl w-full mx-auto px-3 sm:px-6 py-2.5 flex-col lg:flex-row gap-3">
+
+    <!-- Left/Top: Interactive 3D North Pole Stage -->
+    <div class="relative flex-1 min-h-[260px] lg:min-h-0 rounded-3xl overflow-hidden border-2 border-champagne/45 shadow-candy bg-gradient-to-b from-[#080D1E] via-[#131E3A] to-[#0E2431]">
+      <canvas id="threeSantaCanvas" class="w-full h-full block"></canvas>
+
+      <!-- Floating 3D Scene Header -->
+      <div class="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+        <div class="bg-midnight/80 backdrop-blur-md border border-champagne/40 rounded-2xl px-3 py-1.5 pointer-events-auto">
+          <div class="text-xs font-display font-bold text-champagne flex items-center gap-1.5">
+            <span>🌌 North Pole 3D Fireside Stage</span>
+          </div>
+          <p class="text-[10px] text-slate-300">Drag to orbit camera • Choose Santa’s mood below</p>
+        </div>
+
+        <!-- 3D Character Animation Controls -->
+        <div class="flex flex-wrap items-center gap-1.5 pointer-events-auto">
+          <button type="button" data-pose="wave"
+            class="pose-btn bg-coral text-white border border-champagne text-[11px] font-bold px-2.5 py-1 rounded-xl shadow-xs transition">
+            👋 Santa Waving
+          </button>
+          <button type="button" data-pose="sleep"
+            class="pose-btn bg-midnight/85 hover:bg-slate-800 text-slate-200 border border-slate-600 text-[11px] font-bold px-2.5 py-1 rounded-xl transition">
+            😴 Cozy Sleeping Santa
+          </button>
+          <button type="button" data-pose="reindeer"
+            class="pose-btn bg-midnight/85 hover:bg-slate-800 text-slate-200 border border-slate-600 text-[11px] font-bold px-2.5 py-1 rounded-xl transition">
+            🦌 Reindeer &amp; Sleigh
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Caption Bar inside 3D Stage -->
+      <div class="absolute bottom-3 left-3 right-3 bg-midnight/80 backdrop-blur-md border border-champagne/30 rounded-2xl px-3.5 py-2 flex items-center justify-between text-xs">
+        <span id="sceneStatusCaption" class="text-champagne font-semibold">✨ Santa is waving warmly beside Rudolph &amp; the glowing North Pole pine!</span>
+        <button id="backToChatFrom3dBtn" type="button" class="text-rose-300 hover:text-white font-bold underline shrink-0 ml-2">
+          ← Back to Post Office
+        </button>
+      </div>
+    </div>
+
+    <!-- Right/Bottom: North Pole Storyteller Book & Voice Narrator -->
+    <div class="w-full lg:w-[430px] shrink-0 night-glass rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-3 shadow-candy overflow-y-auto chat-scroll">
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-champagne">📖 Fireside Storyteller</span>
+          <span class="bg-coral/25 text-rose-200 border border-coral/40 text-[10px] font-bold px-2.5 py-0.5 rounded-full">
+            🎙️ Narrated by Santa
+          </span>
+        </div>
+
+        <!-- Story Selector Cards -->
+        <div class="grid grid-cols-2 gap-1.5" id="storySelectorGrid">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Active Story Book Page -->
+        <div class="bg-parchment text-cocoa rounded-2xl p-4 border-2 border-champagne shadow-inner space-y-2">
+          <div class="flex items-center justify-between border-b border-gingerbread/25 pb-1.5">
+            <h2 id="activeStoryTitle" class="font-display font-bold text-base sm:text-lg text-coral">The Midnight Clockmaker</h2>
+            <span id="activeStoryDuration" class="text-[10px] font-bold bg-champagne/50 text-cocoa px-2 py-0.5 rounded-full">1 min tale</span>
+          </div>
+          <p id="activeStoryText" class="text-xs sm:text-sm leading-relaxed text-cocoa font-medium"></p>
+          <div id="activeStoryMoral" class="bg-mint/70 border border-mintDeep/30 rounded-xl p-2 text-[11px] font-bold text-mintDeep"></div>
+        </div>
+      </div>
+
+      <!-- Narration Controls -->
+      <div class="flex items-center gap-2 pt-1">
+        <button id="narrateTaleBtn" type="button"
+          class="flex-1 inline-flex items-center justify-center gap-2 bg-coral hover:bg-coralDark text-white font-display font-semibold text-sm py-2.5 px-4 rounded-2xl border-2 border-champagne shadow-pill active:translate-y-0.5 transition">
+          <span>🔊</span>
+          <span>Read Tale Aloud in Santa’s Voice</span>
+        </button>
+        <button id="stopTaleBtn" type="button"
+          class="bg-midnight hover:bg-slate-800 text-slate-200 border border-slate-600 font-bold text-xs py-2.5 px-3.5 rounded-2xl transition">
+          ⏹ Stop
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       DIGICAM CHRISTMAS PHOTOBOOTH MODAL (RETRO DIGITAL CAMERA + BORDERFUL STRIP)
+       ========================================================================= -->
+  <div id="photoboothModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-5">
+    <div class="relative max-w-4xl w-full bg-gradient-to-b from-[#1C233D] to-[#0E1326] rounded-3xl border-2 border-champagne/70 p-4 sm:p-6 shadow-2xl text-vanilla max-h-[94dvh] flex flex-col">
+
+      <!-- DigiCam Top Chrome Bar -->
+      <div class="flex items-center justify-between border-b border-slate-700 pb-3 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-3 h-3 rounded-full bg-red-500 animate-pulse"></div>
+          <h2 class="font-display font-bold text-lg sm:text-xl text-champagne tracking-wide">
+            📸 North Pole DigiCam • Holiday Photo Strip Booth
+          </h2>
+          <span class="hidden sm:inline font-digi text-base bg-black/60 text-emerald-400 px-2.5 py-0.5 rounded border border-emerald-500/40">
+            CCD 4.0MP • NOEL-2026
+          </span>
+        </div>
+        <button id="closePhotoboothBtn" type="button"
+          class="w-8 h-8 rounded-full bg-coral/20 hover:bg-coral text-rose-200 hover:text-white font-bold flex items-center justify-center transition">
+          ✕
+        </button>
+      </div>
+
+      <!-- Main DigiCam Body -->
+      <div class="mt-4 flex-1 min-h-0 overflow-y-auto chat-scroll grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+        <!-- Left 7 Cols: Viewfinder + Camera Controls -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="relative rounded-2xl overflow-hidden border-4 border-slate-700 bg-black aspect-[4/3] shadow-inner">
+            <video id="boothVideo" autoplay playsinline muted class="w-full h-full object-cover scale-x-[-1]"></video>
+            <!-- Fallback Festive Avatar Canvas if user has no webcam -->
+            <canvas id="boothFallbackCanvas" width="640" height="480" class="hidden w-full h-full object-cover"></canvas>
+
+            <!-- DigiCam Viewfinder Overlay -->
+            <div class="digicam-screen absolute inset-0 pointer-events-none p-3 flex flex-col justify-between">
+              <div class="flex items-center justify-between font-digi text-lg text-emerald-300 drop-shadow">
+                <span>[● REC] AUTO-FLASH</span>
+                <span id="boothShotCounter">SHOTS: 0 / 4</span>
+              </div>
+
+              <!-- Countdown Number -->
+              <div id="boothCountdownOverlay" class="hidden self-center font-display font-bold text-7xl text-champagne drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
+                3
+              </div>
+
+              <div class="flex items-center justify-between font-digi text-base text-amber-300 drop-shadow">
+                <span id="boothCameraModeLabel">LIVE WEBCAM</span>
+                <span>'26 12 25</span>
+              </div>
+            </div>
+
+            <!-- Shutter Flash Overlay -->
+            <div id="boothFlashOverlay" class="pointer-events-none absolute inset-0 bg-white opacity-0"></div>
+          </div>
+
+          <!-- Aesthetic Filter & Strip Border Selectors -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-midnight/80 p-3 rounded-2xl border border-slate-700">
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase tracking-wider text-champagne mb-1">🎞️ DigiCam Film Filter</label>
+              <select id="boothFilterSelect" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-white outline-none">
+                <option value="digicam">✨ 2004 Vintage DigiCam Glow</option>
+                <option value="cozy">🔥 Warm Fireplace Cocoa</option>
+                <option value="frost">❄️ Midnight Ice &amp; Snow</option>
+                <option value="candy">🍭 Pastel Candy Pop</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase tracking-wider text-champagne mb-1">🎀 Christmas Strip Border</label>
+              <select id="boothBorderSelect" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-white outline-none">
+                <option value="peppermint">🍬 Peppermint Candy-Cane Border</option>
+                <option value="starlight">🌌 Midnight Gold &amp; Stars Border</option>
+                <option value="holly">🎄 Classic Holly &amp; Velvet Red</option>
+                <option value="gingerbread">🍪 Frosted Gingerbread Cookie</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Shutter Buttons -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="snapSingleBtn" type="button"
+              class="flex-1 inline-flex items-center justify-center gap-1.5 bg-coral hover:bg-coralDark text-white font-display font-bold text-xs sm:text-sm py-2.5 px-3 rounded-2xl border-2 border-champagne shadow-pill active:translate-y-0.5 transition">
+              <span>📸</span><span>Snap 1 Photo</span>
+            </button>
+            <button id="snapBurst4Btn" type="button"
+              class="flex-1 inline-flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-display font-bold text-xs sm:text-sm py-2.5 px-3 rounded-2xl border-2 border-emerald-200 transition active:scale-95">
+              <span>🎞️</span><span>Auto 4-Shot Strip</span>
+            </button>
+            <button id="clearStripBtn" type="button"
+              class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs py-2.5 px-3 rounded-2xl border border-slate-600 transition">
+              🗑️ Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Live Borderful Christmas Photo Strip Preview -->
+        <div class="lg:col-span-5 flex flex-col items-center bg-midnight/90 rounded-2xl border border-champagne/35 p-3">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-champagne mb-2">
+            🎄 Live Holiday Photo Strip Preview
+          </div>
+          <canvas id="photoStripCanvas" width="340" height="860"
+            class="max-h-[380px] w-auto rounded-xl shadow-2xl border border-white/20"></canvas>
+          <button id="downloadStripBtn" type="button"
+            class="mt-3 w-full inline-flex items-center justify-center gap-1.5 bg-champagne hover:bg-amber-300 text-cocoa font-display font-bold text-xs sm:text-sm py-2.5 px-4 rounded-2xl border-2 border-cocoa transition active:scale-95">
+            <span>⬇️</span><span>Download Christmas Photo Strip (PNG)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       OFFICIAL NORTH POLE WISH SCROLL MODAL
+       ========================================================================= -->
+  <div id="scrollModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="relative max-w-xl w-full bg-parchment rounded-3xl border-4 border-champagne p-5 sm:p-7 shadow-2xl text-cocoa max-h-[90dvh] flex flex-col">
+      <div class="h-2 w-full candy-ribbon rounded-full mb-4 shrink-0"></div>
+
+      <button id="closeScrollModalBtn" type="button" aria-label="Close Wish Scroll"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-coral/15 hover:bg-coral text-coral hover:text-white font-bold flex items-center justify-center transition">
+        ✕
+      </button>
+
+      <div class="text-center border-b-2 border-dashed border-gingerbread/50 pb-3 shrink-0">
+        <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-coral">North Pole Postal &amp; Starlight Authority</p>
+        <h2 class="text-2xl font-bold text-cocoa">Official North Pole Wish Scroll</h2>
+        <p id="scrollDateText" class="text-xs text-cocoaSoft font-semibold">Recorded December 2026</p>
+      </div>
+
+      <div class="mt-3 space-y-3 overflow-y-auto chat-scroll pr-1 flex-1">
+        <div class="bg-white/90 rounded-2xl p-3 border border-gingerbread/35">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-cocoaSoft">Your Question / Wish:</div>
+          <p id="scrollWishText" class="text-sm font-semibold italic text-cocoa mt-0.5"></p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3.5 border border-gingerbread/35 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-coral">Santa’s Workshop Dispatch:</span>
+            <span class="bg-mint text-mintDeep border border-mintDeep/30 text-[10px] font-extrabold px-2 py-0.5 rounded-full uppercase">
+              ✔ Certified Nice
+            </span>
+          </div>
+          <div id="scrollReplyHtml" class="text-xs sm:text-sm text-cocoa space-y-1.5"></div>
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t-2 border-dashed border-gingerbread/50 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-3">
+          <svg class="w-14 h-14 shrink-0" viewBox="0 0 100 100" aria-label="Gold Wax Seal">
+            <path d="M50 4 C57 4, 62 9, 69 11 C76 13, 83 12, 88 18 C93 24, 91 31, 94 38 C97 45, 99 51, 96 58 C93 65, 95 72, 90 78 C85 84, 78 83, 71 87 C64 91, 58 96, 50 96 C42 96, 36 91, 29 87 C22 83, 15 84, 10 78 C5 72, 7 65, 4 58 C1 51, 3 45, 6 38 C9 31, 7 24, 12 18 C17 12, 24 13, 31 11 C38 9, 43 4, 50 4 Z"
+              fill="#F4A261" stroke="#8D5524" stroke-width="2.5"/>
+            <circle cx="50" cy="50" r="34" fill="#E9C46A" stroke="#8D5524" stroke-width="2"/>
+            <text x="50" y="46" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="11" fill="#3B2314">SANTA</text>
+            <text x="50" y="59" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="9" fill="#3B2314">APPROVED</text>
+          </svg>
+          <div>
+            <p class="font-display font-bold text-sm text-cocoa">Signed, Santa Claus</p>
+            <p class="text-[11px] text-cocoaSoft">Midnight Post-Master • North Pole</p>
+          </div>
+        </div>
+
+        <button id="downloadPngBtn" type="button"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 bg-coral hover:bg-coralDark text-white font-display font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-2xl border-2 border-cocoa shadow-pill active:translate-y-0.5 transition">
+          <span>🖼️</span>
+          <span>Download Scroll (PNG)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBanner" class="fixed top-16 right-4 z-50 hidden items-center gap-2 bg-midnight text-champagne px-4 py-2.5 rounded-2xl shadow-2xl border-2 border-champagne/70 text-xs font-semibold">
+    <span id="toastIcon">🎄</span>
+    <span id="toastText">Notification</span>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. STATE & TOPIC CONFIGURATION (NIGHT-MODE ONLY, API-FREE SMART ENGINE)
+     * =========================================================================
+     */
+    const state = {
+      mode: 'reallife',
+      soundEnabled: true,
+      musicBoxPlaying: false,
+      isListening: false,
+      isThinking: false,
+      niceBadges: 1,
+      candiesGrabbed: 0,
+      conversationHistory: [],
+      activeScrollEntry: null,
+      activeStoryIndex: 0,
+      santaPose: 'wave',
+      boothPhotos: [],
+      boothStream: null,
+      usingFallbackCam: false
+    };
+
+    const CATEGORIES = {
+      reallife: {
+        label: '🌍 Real-Life Q&A',
+        placeholder: "Ask any real-world question (why the sky is blue, how planes fly, cooking tips, history, or daily life)..."
+      },
+      gifts: {
+        label: '🎁 Gifts & Budget',
+        placeholder: "Share recipient, age, hobbies & budget (e.g., '3 quiet gifts under ₹1,500')..."
+      },
+      productivity: {
+        label: '📅 Study & Goals',
+        placeholder: "Share your exam, project, or habit goal and daily available hours..."
+      },
+      science: {
+        label: '🔭 Science & Space',
+        placeholder: "Ask about black holes, Northern Lights, math puzzles, or how inventions work..."
+      },
+      writing: {
+        label: '✍️ Holiday Cards',
+        placeholder: "Ask Santa to write a warm greeting card, poem, speech, or winter story..."
+      },
+      nice: {
+        label: '🌟 Life Advice & Nice Check',
+        placeholder: "Share a good deed, tough decision, or ask Santa for warm encouragement..."
+      }
+    };
+
+    const QUICK_PROMPTS = {
+      auroras: {
+        mode: 'science',
+        text: 'How do the Northern Lights (Aurora Borealis) actually work in real life?'
+      },
+      stress: {
+        mode: 'productivity',
+        text: 'I feel overwhelmed by upcoming exams and deadlines. How can I stay calm and study effectively?'
+      },
+      gifts: {
+        mode: 'gifts',
+        text: 'Suggest 3 creative holiday gifts under ₹1,500 total for an 11-year-old who loves space and origami.'
+      },
+      math: {
+        mode: 'science',
+        text: 'If Earth has 24 time zones and rotates at 1,670 km/h at the equator, how does flying west affect daylight?'
+      }
+    };
+
+    const CANDY_FORTUNES = [
+      "🍭 Starlight Peppermint: Every big question starts with a curious spark—keep asking!",
+      "🍪 Midnight Gingerbread: Small daily habits build extraordinary results over time!",
+      "🍬 Aurora Sugarplum: Your kindness leaves a warm glow everywhere you go!",
+      "🍫 Fireside Cocoa: Take a deep breath—you are stronger and smarter than you think!",
+      "🧁 North Pole Cupcake: Curiosity is the greatest superpower in the universe!"
+    ];
+
+    const NORTH_POLE_TALES = [
+      {
+        title: "The Midnight Clockmaker",
+        duration: "1 min tale",
+        pose: "wave",
+        text: "High above the Arctic Circle, where emerald auroras ribbon across the velvet night, sits a tiny brass clock inside Santa’s Candy-Shop Post Office. Every tick is powered not by gears, but by quiet acts of kindness around the world. One Christmas Eve, a fierce blizzard froze the workshop weathervane. Instead of worrying, Santa brewed peppermint cocoa, gathered the elves, and lit a lantern powered by every thank-you note sent that year—guiding Rudolph straight through the storm!",
+        moral: "✨ North Pole Wisdom: Even the smallest kindness shines bright enough to guide someone through a storm."
+      },
+      {
+        title: "Rudolph’s Quiet Starlight Nap",
+        duration: "1 min tale",
+        pose: "sleep",
+        text: "After delivering millions of wishes across oceans and snowy rooftops, Santa loves to settle into his velvet armchair beside the crackling pine fire. Rudolph curls up on the braided rug, his famous red nose dimming to a gentle, warm ember like a cozy nightlight. Outside, the silver snow falls without a sound while the Northern Lights hum a lullaby over the sleeping toyshop.",
+        moral: "🌙 North Pole Wisdom: Rest is part of every great adventure—recharge your spirit so tomorrow can shine."
+      },
+      {
+        title: "The Compass of Curious Minds",
+        duration: "1 min tale",
+        pose: "reindeer",
+        text: "Before Comet and Dasher take flight each winter, Santa checks his golden astrolabe—a spinning sphere that maps both the constellations above and the questions inside curious hearts. 'Why do stars twinkle?' 'How do snowflakes form six-sided crystals?' Santa smiles, because asking 'why' is how explorers, scientists, and dreamers turn ordinary nights into magic.",
+        moral: "🔭 North Pole Wisdom: Never stop asking how the world works—curiosity is the compass of discovery."
+      },
+      {
+        title: "The Peppermint Bridge",
+        duration: "1 min tale",
+        pose: "wave",
+        text: "When an icy river split the elf village in two just days before winter festival, nobody thought a bridge could be built in time. Then an apprentice baker suggested weaving spun-sugar beams reinforced with frozen spring water—just like modern composite engineering! Working side by side, the village crossed safely before moonrise.",
+        moral: "🤝 North Pole Wisdom: Creativity paired with teamwork can bridge any gap."
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. LIVE COUNTDOWN & STATUS BADGES
+     * =========================================================================
+     */
+    function updateCountdown() {
+      const now = new Date();
+      let year = now.getFullYear();
+      let xmas = new Date(year, 11, 25, 0, 0, 0);
+      if (now.getMonth() === 11 && now.getDate() > 25) {
+        xmas = new Date(year + 1, 11, 25, 0, 0, 0);
+      }
+      const diff = xmas - now;
+      const el = document.getElementById('countdownText');
+      if (diff <= 0) {
+        el.textContent = "🎄 Christmas Day!";
+        return;
+      }
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      el.textContent = `🎄 ${days}d ${hours}h to Dec 25`;
+    }
+
+    function refreshStatusBadges() {
+      const turns = Math.floor(state.conversationHistory.length / 2);
+      document.getElementById('memoryTurnCount').textContent = turns;
+      document.getElementById('niceCountText').textContent = state.niceBadges;
+      document.getElementById('candyCount').textContent = state.candiesGrabbed;
+    }
+
+    /**
+     * =========================================================================
+     * 3. WEB AUDIO SYNTHESIZER (SLEIGH BELLS + COZY JINGLE MUSIC BOX)
+     * =========================================================================
+     */
+    let audioCtx = null;
+    let musicBoxTimer = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSleighBellChime() {
+      if (!state.soundEnabled) return;
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      const now = ctx.currentTime;
+      const freqs = [1318.5, 1661.2, 1975.5, 2637.0];
+      freqs.forEach((f, idx) => {
+        const start = now + idx * 0.06;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, start);
+
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(0.065, start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.48);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.52);
+      });
+    }
+
+    function toggleMusicBox() {
+      const icon = document.getElementById('musicBoxIcon');
+      const label = document.getElementById('musicBoxLabel');
+
+      if (state.musicBoxPlaying) {
+        state.musicBoxPlaying = false;
+        clearInterval(musicBoxTimer);
+        musicBoxTimer = null;
+        icon.textContent = '🎶';
+        label.textContent = 'Jingle Box: Off';
+        showToast('🎶 Jingle Music Box paused.', '🔕');
+        return;
+      }
+
+      const ctx = getAudioContext();
+      if (!ctx) return;
+
+      state.musicBoxPlaying = true;
+      icon.textContent = '🎼';
+      label.textContent = 'Jingle Box: On';
+      showToast('🎼 Midnight North Pole Music Box playing!', '🎄');
+
+      const notes = [659.25, 659.25, 659.25, 0, 659.25, 659.25, 659.25, 0, 659.25, 783.99, 523.25, 587.33, 659.25, 0];
+      let step = 0;
+      musicBoxTimer = setInterval(() => {
+        if (!state.musicBoxPlaying) return;
+        const freq = notes[step % notes.length];
+        step++;
+        if (!freq) return;
+
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.022, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.4);
+      }, 360);
+    }
+
+    /**
+     * =========================================================================
+     * 4. SWEET & ENCOURAGING SANTA VOICE ENGINE (WEB SPEECH SYNTHESIS)
+     * =========================================================================
+     */
+    let loadedVoices = [];
+    if ('speechSynthesis' in window) {
+      const refreshVoices = () => { loadedVoices = window.speechSynthesis.getVoices(); };
+      refreshVoices();
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+
+    function setSantaSpeakingVisuals(isSpeaking) {
+      const mascot = document.getElementById('santaMascot');
+      const eq = document.getElementById('santaVoiceEq');
+      if (isSpeaking) {
+        mascot.classList.remove('santa-idle');
+        mascot.classList.add('santa-speaking');
+        eq.classList.remove('hidden');
+        eq.classList.add('inline-flex');
+      } else {
+        mascot.classList.remove('santa-speaking');
+        mascot.classList.add('santa-idle');
+        eq.classList.add('hidden');
+        eq.classList.remove('inline-flex');
+      }
+    }
+
+    function speakAsSanta(rawText) {
+      if (!state.soundEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const clean = rawText
+          .replace(/[*#_`~]/g, '')
+          .replace(/[\u{1F300}-\u{1FAFF}]/gu, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.pitch = 0.92;
+        utter.rate = 0.93;
+        utter.volume = 1.0;
+
+        const voices = loadedVoices.length ? loadedVoices : window.speechSynthesis.getVoices();
+        const warmVoice =
+          voices.find(v => /en/i.test(v.lang) && /(Daniel|Arthur|Google UK English Male|Oliver|Microsoft George|David)/i.test(v.name)) ||
+          voices.find(v => /en/i.test(v.lang) && !/Zira|Hazel|Female/i.test(v.name)) ||
+          voices.find(v => /en/i.test(v.lang));
+        if (warmVoice) utter.voice = warmVoice;
+
+        utter.onstart = () => setSantaSpeakingVisuals(true);
+        utter.onend = () => setSantaSpeakingVisuals(false);
+        utter.onerror = () => setSantaSpeakingVisuals(false);
+
+        window.speechSynthesis.speak(utter);
+      } catch (_) {
+        setSantaSpeakingVisuals(false);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 5. INTERACTIVE MIDNIGHT STARLIGHT & CANDY SNOW CANVAS
+     * =========================================================================
+     */
+    let burstParticles = [];
+
+    function spawnCandyBurst(x, y) {
+      for (let i = 0; i < 18; i++) {
+        const angle = (Math.PI * 2 * i) / 18;
+        const speed = 2.2 + Math.random() * 3.8;
+        burstParticles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.4,
+          life: 1,
+          color: ['#E63946', '#E9C46A', '#2A9D8F', '#FFFDF9'][i % 4]
+        });
+      }
+    }
+
+    function initBackgroundCanvas() {
+      const canvas = document.getElementById('bgCanvas');
+      const ctx = canvas.getContext('2d');
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      const stars = Array.from({ length: 75 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h * 0.75,
+        r: 0.8 + Math.random() * 1.8,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.015 + Math.random() * 0.03
+      }));
+
+      const flakes = Array.from({ length: 42 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: 0.35 + Math.random() * 0.65,
+        r: 2.5 + Math.random() * 4.5,
+        angle: Math.random() * Math.PI * 2,
+        kind: Math.random() > 0.25 ? 'snow' : 'peppermint'
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+
+        const auroraGrad = ctx.createLinearGradient(0, 0, w, h * 0.35);
+        auroraGrad.addColorStop(0, 'rgba(42, 157, 143, 0.08)');
+        auroraGrad.addColorStop(0.5, 'rgba(123, 44, 191, 0.09)');
+        auroraGrad.addColorStop(1, 'rgba(233, 196, 106, 0.05)');
+        ctx.fillStyle = auroraGrad;
+        ctx.fillRect(0, 0, w, h * 0.45);
+
+        for (const s of stars) {
+          s.phase += s.speed;
+          const alpha = 0.35 + 0.65 * Math.abs(Math.sin(s.phase));
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 250, 230, ${alpha})`;
+          ctx.fill();
+        }
+
+        for (const p of flakes) {
+          p.x += p.vx + Math.sin(p.angle) * 0.25;
+          p.y += p.vy;
+          p.angle += 0.02;
+
+          if (p.y > h + 12) { p.y = -10; p.x = Math.random() * w; }
+          if (p.x > w + 12) p.x = -10;
+          if (p.x < -12) p.x = w + 10;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          if (p.kind === 'peppermint') {
+            ctx.rotate(p.angle);
+            ctx.beginPath();
+            ctx.arc(0, 0, p.r + 1.5, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255,255,255,0.75)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(230,57,70,0.6)';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        burstParticles = burstParticles.filter(b => b.life > 0.02);
+        for (const b of burstParticles) {
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vy += 0.08;
+          b.life *= 0.94;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, 4.5 * b.life, 0, Math.PI * 2);
+          ctx.fillStyle = b.color;
+          ctx.globalAlpha = b.life;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    /**
+     * =========================================================================
+     * 6. REAL-LIFE QUESTION & CURIOSITY ENGINE (ACCURATE, ENGAGING & API-FREE)
+     * =========================================================================
+     */
+    function solveMathExpression(text) {
+      const mathMatch = text.match(/(-?\d+(?:\.\d+)?)\s*([\+\-\*\/x×÷])\s*(-?\d+(?:\.\d+)?)/);
+      if (!mathMatch) return null;
+      const a = parseFloat(mathMatch[1]);
+      const op = mathMatch[2];
+      const b = parseFloat(mathMatch[3]);
+      let res = 0;
+      if (op === '+') res = a + b;
+      else if (op === '-') res = a - b;
+      else if (op === '*' || op === 'x' || op === '×') res = a * b;
+      else if (op === '/' || op === '÷') res = b !== 0 ? a / b : 'undefined (cannot divide by zero)';
+      return { a, op, b, res: typeof res === 'number' ? Number(res.toFixed(4)) : res };
+    }
+
+    function generateSmartSantaReply(userText, mode) {
+      const lower = userText.toLowerCase();
+      const prevUserMsg = state.conversationHistory.length >= 2
+        ? state.conversationHistory[state.conversationHistory.length - 2].text
+        : '';
+
+      if (/(wire money|send cash|bank account|credit card|password|hack|illegal|weapon|steal|hurt myself)/i.test(lower)) {
+        return "Ho, ho, hold the sleigh bells, my friend—Santa cares deeply about keeping you safe!\n\n" +
+          "**1. Safe Workshop Promise**: I cannot help with harmful activities, private passwords, or financial transactions.\n" +
+          "**2. Always Here to Encourage**: If you're ever feeling overwhelmed or stuck, talk with a trusted adult, friend, or mentor—and right here we can explore safe, uplifting goals together.\n\n" +
+          "Tell me something positive you'd like to learn or plan today!";
+      }
+
+      if (prevUserMsg && /(shorter|simpler|half|budget|6-year|younger|more detail|why|explain further|another)/i.test(lower)) {
+        return "Ho, ho, ho! I kept our earlier topic right on my desk and tailored it for you:\n\n" +
+          "**1. Refined Key Takeaway**: Focusing on the core idea makes it twice as easy to apply right away—whether you're trimming a gift list under ₹750 (like a DIY constellation jar + star stickers) or simplifying a daily study routine into two 25-minute focus blocks.\n" +
+          "**2. Next Action Step**: Pick just the first step and try it for 10 minutes today—momentum builds confidence faster than perfection!\n\n" +
+          "Would you like to test this on a specific example from your day?";
+      }
+
+      const calc = solveMathExpression(userText);
+      if (calc) {
+        return `Ho, ho, ho! My North Pole abacus spun right up for that calculation!\n\n` +
+          `**1. Step-by-Step Result**: **${calc.a} ${calc.op} ${calc.b} = ${calc.res}**.\n` +
+          `**2. Quick Verification**: Always double-check place values and order of operations (PEMDAS/BODMAS) when chaining multiple steps.\n\n` +
+          `Want to try a real-world word problem next?`;
+      }
+
+      if (/(time zone|equator|rotate|sleigh speed|fly west|daylight)/i.test(lower)) {
+        return "Ho, ho, ho! That is one of my favorite Christmas Eve physics questions!\n\n" +
+          "**1. Earth’s Rotation & Time Zones**: Earth spins 360° every 24 hours—that’s **15° of longitude per hour** (about 1,670 km/h at the equator). Because Earth rotates from west to east, the Sun appears to move westward.\n" +
+          "**2. Flying Westward Advantage**: When you travel west across time zones, you chase the setting Sun—stretching a single night from 8 hours into nearly **31 hours** across the International Date Line!\n" +
+          "**3. Curiosity Hook**: That’s how Santa’s sleigh gets extra midnight hours to visit every rooftop without rushing!\n\n" +
+          "Want to explore how GPS satellites adjust for relativity too?";
+      }
+
+      if (/(aurora|northern lights|magnetic|solar wind)/i.test(lower)) {
+        return "Ho, ho, ho! Look right out my Starlight Post Office window—the Northern Lights are dancing tonight!\n\n" +
+          "**1. Solar Wind Meets Earth’s Shield**: The Sun continuously sends out a stream of charged particles called the **solar wind**. When they reach Earth, our magnetic field funnels them toward the North and South Poles.\n" +
+          "**2. Glowing Atmospheric Gases**: High up (100–300 km), those particles collide with **oxygen** (creating vivid emerald green and rare crimson) and **nitrogen** (creating violet and blue ripples).\n" +
+          "**3. Real-Life Tip**: The best time to spot auroras in real life is around equinoxes (March & September) near the Arctic Circle under clear, dark skies.\n\n" +
+          "Curious why stars twinkle while planets shine steadily?";
+      }
+
+      if (mode === 'science' || /(why is the sky|how do planes|black hole|gravity|rainbow|rain|photosynthesis|how does .* work|science|space|planet|star)/i.test(lower)) {
+        if (/sky.*blue/i.test(lower)) {
+          return "Ho, ho, ho! What a wonderful everyday science mystery!\n\n" +
+            "**1. Rayleigh Scattering**: Sunlight looks white, but it contains every color of the rainbow. Blue light travels in shorter, tighter waves than red light.\n" +
+            "**2. Atmosphere Filter**: When sunlight hits nitrogen and oxygen molecules in Earth’s atmosphere, blue light scatters in every direction—painting the daytime sky blue, while sunsets turn red because light travels through thicker air!\n\n" +
+            "Have you ever wondered why clouds look white even though water is clear?";
+        }
+        if (/plane|airplane|fly|flight/i.test(lower)) {
+          return "Ho, ho, ho! Even without magic reindeer dust, real airplanes use pure physics to soar!\n\n" +
+            "**1. Four Forces of Flight**: **Thrust** (engines pushing forward) overcomes **Drag** (air resistance), while **Lift** (wings curving airflow downward) overcomes **Gravity**.\n" +
+            "**2. Airfoil Magic**: Wing tilt (angle of attack) and curved upper surfaces create lower pressure above the wing and higher pressure below, pushing the aircraft skyward.\n\n" +
+            "Want to know how pilots navigate in zero-visibility clouds?";
+        }
+        return "Ho, ho, ho! Curiosity is the brightest star at the North Pole—let’s break down how that works in real life:\n\n" +
+          "**1. Core Mechanism**: Every natural phenomenon comes down to energy, matter, and forces interacting predictably—whether it’s heat transferring from warm to cool objects, gravity curving orbits, or chemical bonds storing energy.\n" +
+          "**2. Real-World Observation**: You can test almost any scientific principle at home by changing one variable at a time and observing the result.\n" +
+          "**3. Santa’s Curiosity Challenge**: Ask me about a specific phenomenon—like *how rainbows form*, *why ice floats*, or *how Wi-Fi carries data*—and I’ll give you the exact breakdown!\n\n" +
+          "Which everyday mystery should we unpack next?";
+      }
+
+      if (mode === 'productivity' || /(exam|stress|overwhelmed|study|focus|procrastinat|plan|schedule|deadline|habit)/i.test(lower)) {
+        return "Ho, ho, ho! Take a deep, warm breath—even Santa organizes 8 billion wishes one sleigh stop at a time, and I believe in you!\n\n" +
+          "**1. The 25-5 Candy-Cane Sprint (Pomodoro)**: Set a timer for **25 minutes** on just ONE topic with your phone in another room, followed by a **5-minute stretch or water break**. Starting small removes overwhelm immediately.\n" +
+          "**2. Active Recall Over Re-Reading**: Close your book and write down 3 key ideas from memory—testing yourself strengthens brain pathways 3x faster than passive highlighting.\n" +
+          "**3. Protect Your Sleep**: During deep sleep, your brain consolidates everything you studied into long-term memory.\n\n" +
+          "Tell me your subject or deadline, and I’ll build a custom step-by-step plan for you!";
+      }
+
+      if (mode === 'gifts' || /(gift|present|budget|₹|\$|birthday|cousin|friend|parent|diy)/i.test(lower)) {
+        return "Ho, ho, ho! Thoughtful gifts don’t need a giant sleigh budget—here are 3 high-heart ideas under ₹1,500:\n\n" +
+          "**1. Constellation Origami & Astronomy Kit (₹450)**: 100 starry-sky origami sheets with a folding guide for rockets and stars—completely quiet, creative, and screen-free.\n" +
+          "**2. DIY Glow-in-the-Dark Galaxy Jar (₹550)**: A glass jar, non-toxic glow paint, and star stencils to craft a custom midnight room lamp.\n" +
+          "**3. Rotating Star-Finder Planisphere & Space Patch (₹400)**: A pocket night-sky wheel for real stargazing plus an iron-on astronaut badge (Total: ₹1,400!).\n\n" +
+          "Want to customize the age, hobbies, or currency?";
+      }
+
+      if (mode === 'writing' || /(poem|card|letter|wish|story|speech|message|write)/i.test(lower)) {
+        return "Ho, ho, ho! Fresh from Santa’s Starlight Writing Desk, here is a keepsake message you can share:\n\n" +
+          "**1. Midnight Starlight Verse**: *Beneath the glow of winter skies, / May joy and wonder fill your eyes. / May warmth surround all that you do, / And brightest dreams come true for you!*\n" +
+          "**2. Personal Touch**: Add one specific memory you shared with them this year at the bottom—that turns any card into a lifelong treasure.\n\n" +
+          "Would you like a funny version, a formal note, or one for a best friend?";
+      }
+
+      if (/(cook|recipe|sleep|water|exercise|confidence|friend|interview|career|money|save)/i.test(lower)) {
+        return "Ho, ho, ho! Real-life wisdom is all about simple, repeatable habits that treat you kindly:\n\n" +
+          "**1. The 1% Daily Rule**: You don’t have to overhaul your whole life overnight—drinking one extra glass of water, saving 10% of pocket money/income first, or practicing 15 minutes a day compounds dramatically over a year.\n" +
+          "**2. Practical Action Today**: Pick the smallest version of your goal that takes under 5 minutes to start right now.\n\n" +
+          "Share a bit more detail about what you’re working on, and Santa will cheer you on every step!";
+      }
+
+      state.niceBadges += 1;
+      refreshStatusBadges();
+      return "Ho, ho, ho! What a great question—I just added an extra **Nice Point** to your Starlight tally for your curiosity!\n\n" +
+        "**1. Direct Perspective**: In real life, the clearest answers come from breaking big questions into three parts: *what is actually happening*, *why it matters*, and *what small action we can take today*.\n" +
+        "**2. Santa’s Encouragement**: You’re doing better than you realize—stay curious, stay kind, and never hesitate to ask follow-up questions!\n\n" +
+        "Want to dive deeper into science, daily habits, a riddle, or check out the **3D North Pole Tales** tab?";
+    }
+
+    /**
+     * =========================================================================
+     * 7. STRUCTURED CHAT RENDERING
+     * =========================================================================
+     */
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderInlineMarkdown(escapedLine) {
+      return escapedLine
+        .replace(/\*\*(.+?)\*\*/g, '<strong class="text-champagne font-bold">$1</strong>')
+        .replace(/\*([^*]+)\*/g, '<em class="text-rose-200">$1</em>');
+    }
+
+    function renderInlineMarkdownLight(escapedLine) {
+      return escapedLine
+        .replace(/\*\*(.+?)\*\*/g, '<strong class="text-coral font-bold">$1</strong>')
+        .replace(/\*([^*]+)\*/g, '<em class="text-cocoaSoft">$1</em>');
+    }
+
+    function formatStructuredReply(rawText, lightMode = false) {
+      const escaped = escapeHtml(rawText);
+      const lines = escaped.split('\n').map(l => l.trim()).filter(Boolean);
+      const mdFn = lightMode ? renderInlineMarkdownLight : renderInlineMarkdown;
+
+      return lines.map(line => {
+        const stepMatch = line.match(/^(\d+)[\.\)]\s+(.+)$/);
+        if (stepMatch) {
+          if (lightMode) {
+            return `
+              <div class="flex items-start gap-2.5 bg-vanilla border border-gingerbread/30 rounded-2xl p-2.5 my-1">
+                <span class="shrink-0 w-6 h-6 rounded-full bg-mintDeep text-white font-display font-bold text-xs flex items-center justify-center mt-0.5">${stepMatch[1]}</span>
+                <div class="text-xs sm:text-sm text-cocoa leading-relaxed flex-1">${mdFn(stepMatch[2])}</div>
+              </div>`;
+          }
+          return `
+            <div class="flex items-start gap-2.5 bg-midnight/85 border border-champagne/30 rounded-2xl p-2.5 my-1">
+              <span class="shrink-0 w-6 h-6 rounded-full bg-coral text-white font-display font-bold text-xs flex items-center justify-center mt-0.5 border border-champagne/60">
+                ${stepMatch[1]}
+              </span>
+              <div class="text-xs sm:text-sm text-slate-100 leading-relaxed flex-1">${mdFn(stepMatch[2])}</div>
+            </div>`;
+        }
+
+        return `<p class="text-xs sm:text-sm ${lightMode ? 'text-cocoa' : 'text-slate-100'} leading-relaxed">${mdFn(line)}</p>`;
+      }).join('');
+    }
+
+    function appendUserMessage(text, mode) {
+      const feed = document.getElementById('chatFeed');
+      const div = document.createElement('div');
+      div.className = 'msg-pop flex flex-col items-end';
+      div.innerHTML = `
+        <div class="text-[10px] font-bold text-slate-300 mb-1 mr-1.5 flex items-center gap-1.5">
+          <span>You</span>
+          <span class="bg-plum text-champagne px-2 py-0.5 rounded-full border border-champagne/40">${CATEGORIES[mode].label}</span>
+        </div>
+        <div class="max-w-[85%] sm:max-w-[75%] bg-gradient-to-r from-coral to-coralDark text-white rounded-3xl rounded-tr-sm px-4 py-2.5 shadow-md text-xs sm:text-sm leading-relaxed border border-champagne/40">
+          ${escapeHtml(text)}
+        </div>
+      `;
+      feed.appendChild(div);
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function appendSantaMessage(replyText, userWish, mode, isInitial = false) {
+      const feed = document.getElementById('chatFeed');
+      const div = document.createElement('div');
+      div.className = 'msg-pop flex flex-col items-start';
+
+      const scrollData = {
+        userWish: userWish || "Midnight Visit to Santa's Post Office",
+        santaReply: replyText,
+        mode,
+        dateStr: new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
+      };
+
+      div.innerHTML = `
+        <div class="text-[10px] font-bold text-champagne mb-1 ml-1.5 flex items-center gap-1.5">
+          <span>🎅 Santa Claus</span>
+          <span class="text-slate-400">• Starlight Post-Master</span>
+        </div>
+        <div class="max-w-[95%] sm:max-w-[88%] bg-twilight/95 border border-champagne/40 rounded-3xl rounded-tl-sm p-3.5 sm:p-4 shadow-lg space-y-2">
+          ${formatStructuredReply(replyText, false)}
+          <div class="pt-2 mt-1.5 border-t border-dashed border-slate-600 flex flex-wrap items-center justify-between gap-2">
+            <button type="button" class="hear-btn inline-flex items-center gap-1 text-[11px] font-bold text-emerald-200 hover:text-white bg-emerald-950/80 hover:bg-emerald-800 px-3 py-1 rounded-full border border-emerald-400/40 transition">
+              <span>🔊</span><span>Hear Santa's Voice</span>
+            </button>
+            <button type="button" class="seal-btn inline-flex items-center gap-1 text-[11px] font-bold text-cocoa bg-champagne hover:bg-amber-300 px-3 py-1 rounded-full border border-cocoa transition">
+              <span>📜</span><span>Seal Official Scroll</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      div.querySelector('.hear-btn').addEventListener('click', () => {
+        getAudioContext();
+        speakAsSanta(replyText);
+        showToast('🎅 Santa is speaking with warm encouragement!', '🔊');
+      });
+
+      div.querySelector('.seal-btn').addEventListener('click', () => {
+        openWishScrollModal(scrollData);
+      });
+
+      feed.appendChild(div);
+      feed.scrollTop = feed.scrollHeight;
+
+      if (!isInitial) {
+        playSleighBellChime();
+        speakAsSanta(replyText);
+      }
+    }
+
+    function renderInitialWelcome() {
+      const welcomeMsg =
+        "Ho, ho, ho! Welcome to Santa’s Starlight Post Office! Whether you have a real-life science mystery, need calm study encouragement, or want to snap a holiday strip in our DigiCam Booth, I’m right here for you:\n\n" +
+        "**1. Real-Life Questions & Curiosity**: Ask about Northern Lights, flight physics, math, study habits, or thoughtful gift ideas.\n" +
+        "**2. DigiCam Christmas Photobooth**: Click **📸 DigiCam Booth** at the top to capture a 4-shot retro photo strip with festive borders!\n" +
+        "**3. 3D North Pole Tales**: Switch to **📖 3D North Pole Tales** to watch 3D Santa wave or nap beside Rudolph while listening to cozy stories!";
+
+      appendSantaMessage(welcomeMsg, "Visiting Santa's Starlight Post Office", 'reallife', true);
+    }
+
+    /**
+     * =========================================================================
+     * 8. DIGICAM CHRISTMAS PHOTOBOOTH ENGINE (WEBCAM + FALLBACK + 4-SHOT STRIP)
+     * =========================================================================
+     */
+    const STRIP_THEMES = {
+      peppermint: { bg: '#FFFDF9', stripe1: '#E63946', stripe2: '#2A9D8F', text: '#3B2314', badge: 'CANDY LANE • DEC 25' },
+      starlight:  { bg: '#0E152E', stripe1: '#E9C46A', stripe2: '#E63946', text: '#FFFDF9', badge: 'MIDNIGHT POLE • 2026' },
+      holly:      { bg: '#7F1D1D', stripe1: '#15803D', stripe2: '#FDE047', text: '#FFFDF9', badge: 'MERRY & BRIGHT • \'26' },
+      gingerbread:{ bg: '#6E4730', stripe1: '#FFFDF9', stripe2: '#F4A261', text: '#FFFDF9', badge: 'GINGERBREAD BOOTH' }
+    };
+
+    let fallbackAnimFrame = null;
+
+    function startFallbackAvatarPreview() {
+      const video = document.getElementById('boothVideo');
+      const canvas = document.getElementById('boothFallbackCanvas');
+      video.classList.add('hidden');
+      canvas.classList.remove('hidden');
+      state.usingFallbackCam = true;
+      document.getElementById('boothCameraModeLabel').textContent = 'NORTH POLE AVATAR CAM';
+
+      const ctx = canvas.getContext('2d');
+      let t = 0;
+      function renderAvatar() {
+        t += 0.05;
+        ctx.fillStyle = '#141B34';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = 0; i < 25; i++) {
+          ctx.fillStyle = i % 2 === 0 ? '#E9C46A' : '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc((i * 97) % 640, (i * 53) % 420, 2 + (i % 3), 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.fillStyle = '#E3F8F1';
+        ctx.fillRect(0, 390, 640, 90);
+
+        const bob = Math.sin(t) * 6;
+        ctx.save();
+        ctx.translate(320, 270 + bob);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(0, 75, 65, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#E63946';
+        ctx.fillRect(-45, 12, 90, 18);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(0, -35, 48, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#E63946';
+        ctx.beginPath();
+        ctx.moveTo(-42, -65);
+        ctx.lineTo(0, -135);
+        ctx.lineTo(42, -65);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#FFFDF9';
+        ctx.fillRect(-46, -72, 92, 14);
+        ctx.beginPath();
+        ctx.arc(0, -138, 12, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#1E142B';
+        ctx.beginPath();
+        ctx.arc(-16, -40, 5, 0, Math.PI * 2);
+        ctx.arc(16, -40, 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#F4A261';
+        ctx.beginPath();
+        ctx.moveTo(0, -32);
+        ctx.lineTo(26, -26);
+        ctx.lineTo(0, -20);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
+        fallbackAnimFrame = requestAnimationFrame(renderAvatar);
+      }
+      renderAvatar();
+    }
+
+    async function openPhotoboothModal() {
+      const modal = document.getElementById('photoboothModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderPhotoStrip();
+
+      const video = document.getElementById('boothVideo');
+      const fallback = document.getElementById('boothFallbackCanvas');
+
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false });
+          state.boothStream = stream;
+          state.usingFallbackCam = false;
+          video.srcObject = stream;
+          video.classList.remove('hidden');
+          fallback.classList.add('hidden');
+          document.getElementById('boothCameraModeLabel').textContent = 'LIVE DIGICAM';
+        } else {
+          startFallbackAvatarPreview();
+        }
+      } catch (_) {
+        startFallbackAvatarPreview();
+      }
+    }
+
+    function closePhotoboothModal() {
+      const modal = document.getElementById('photoboothModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (state.boothStream) {
+        state.boothStream.getTracks().forEach(t => t.stop());
+        state.boothStream = null;
+      }
+      if (fallbackAnimFrame) {
+        cancelAnimationFrame(fallbackAnimFrame);
+        fallbackAnimFrame = null;
+      }
+    }
+
+    function applyDigiCamFilterToCanvas(ctx, w, h, filterName) {
+      const imgData = ctx.getImageData(0, 0, w, h);
+      const d = imgData.data;
+      for (let i = 0; i < d.length; i += 4) {
+        let r = d[i], g = d[i + 1], b = d[i + 2];
+        if (filterName === 'digicam') {
+          r = Math.min(255, r * 1.08 + 10);
+          g = Math.min(255, g * 1.04 + 6);
+          b = Math.min(255, b * 0.94 + 8);
+        } else if (filterName === 'cozy') {
+          r = Math.min(255, r * 1.16 + 14);
+          g = Math.min(255, g * 1.02 + 5);
+          b = Math.max(0, b * 0.85);
+        } else if (filterName === 'frost') {
+          r = Math.max(0, r * 0.90);
+          g = Math.min(255, g * 1.03 + 6);
+          b = Math.min(255, b * 1.18 + 16);
+        } else if (filterName === 'candy') {
+          r = Math.min(255, r * 1.12 + 16);
+          g = Math.min(255, g * 1.06 + 12);
+          b = Math.min(255, b * 1.10 + 14);
+        }
+        d[i] = r; d[i + 1] = g; d[i + 2] = b;
+      }
+      ctx.putImageData(imgData, 0, 0);
+    }
+
+    function captureSingleFrame() {
+      const flash = document.getElementById('boothFlashOverlay');
+      flash.classList.remove('flash-active');
+      void flash.offsetWidth;
+      flash.classList.add('flash-active');
+      playSleighBellChime();
+
+      const snap = document.createElement('canvas');
+      snap.width = 400;
+      snap.height = 300;
+      const ctx = snap.getContext('2d');
+
+      if (state.usingFallbackCam) {
+        ctx.drawImage(document.getElementById('boothFallbackCanvas'), 0, 0, 400, 300);
+      } else {
+        const video = document.getElementById('boothVideo');
+        ctx.save();
+        ctx.translate(400, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(video, 0, 0, 400, 300);
+        ctx.restore();
+      }
+
+      const filter = document.getElementById('boothFilterSelect').value;
+      applyDigiCamFilterToCanvas(ctx, 400, 300, filter);
+
+      ctx.font = 'bold 18px "VT323", monospace';
+      ctx.fillStyle = '#FF9F1C';
+      ctx.shadowColor = 'rgba(0,0,0,0.85)';
+      ctx.shadowBlur = 4;
+      ctx.fillText("'26 12 25", 312, 286);
+      ctx.shadowBlur = 0;
+
+      if (state.boothPhotos.length >= 4) {
+        state.boothPhotos.shift();
+      }
+      state.boothPhotos.push(snap);
+      document.getElementById('boothShotCounter').textContent = `SHOTS: ${state.boothPhotos.length} / 4`;
+      renderPhotoStrip();
+    }
+
+    async function captureBurst4() {
+      state.boothPhotos = [];
+      renderPhotoStrip();
+      const cdEl = document.getElementById('boothCountdownOverlay');
+      cdEl.classList.remove('hidden');
+
+      for (let shot = 1; shot <= 4; shot++) {
+        for (let count = 3; count >= 1; count--) {
+          cdEl.textContent = count;
+          await new Promise(r => setTimeout(r, 420));
+        }
+        cdEl.textContent = '📸';
+        captureSingleFrame();
+        await new Promise(r => setTimeout(r, 320));
+      }
+      cdEl.classList.add('hidden');
+      showToast('🎞️ 4-Shot Christmas DigiCam Strip complete!', '📸');
+    }
+
+    function renderPhotoStrip() {
+      const canvas = document.getElementById('photoStripCanvas');
+      const ctx = canvas.getContext('2d');
+      const borderKey = document.getElementById('boothBorderSelect').value;
+      const theme = STRIP_THEMES[borderKey] || STRIP_THEMES.peppermint;
+
+      ctx.fillStyle = theme.bg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const segW = 20;
+      for (let x = 0; x < canvas.width; x += segW) {
+        ctx.fillStyle = (x / segW) % 2 === 0 ? theme.stripe1 : theme.stripe2;
+        ctx.fillRect(x, 0, segW, 14);
+        ctx.fillRect(x, canvas.height - 14, segW, 14);
+      }
+      for (let y = 0; y < canvas.height; y += segW) {
+        ctx.fillStyle = (y / segW) % 2 === 0 ? theme.stripe1 : theme.stripe2;
+        ctx.fillRect(0, y, 14, segW);
+        ctx.fillRect(canvas.width - 14, y, 14, segW);
+      }
+
+      const slotW = 284;
+      const slotH = 165;
+      const startX = 28;
+      let startY = 30;
+
+      for (let i = 0; i < 4; i++) {
+        ctx.fillStyle = 'rgba(0,0,0,0.18)';
+        ctx.fillRect(startX, startY, slotW, slotH);
+
+        if (state.boothPhotos[i]) {
+          ctx.drawImage(state.boothPhotos[i], startX, startY, slotW, slotH);
+        } else {
+          ctx.strokeStyle = theme.stripe1;
+          ctx.setLineDash([6, 6]);
+          ctx.lineWidth = 2;
+          ctx.strokeRect(startX + 4, startY + 4, slotW - 8, slotH - 8);
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = theme.text;
+          ctx.globalAlpha = 0.55;
+          ctx.font = 'bold 14px "Plus Jakarta Sans", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(`🎄 Frame #${i + 1} • Tap Snap`, canvas.width / 2, startY + slotH / 2 + 5);
+          ctx.globalAlpha = 1;
+        }
+
+        ctx.strokeStyle = '#E9C46A';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(startX, startY, slotW, slotH);
+
+        startY += slotH + 14;
+      }
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = theme.text;
+      ctx.font = 'bold 20px "Fredoka", sans-serif';
+      ctx.fillText("🎅 Santa's North Pole Booth", canvas.width / 2, canvas.height - 62);
+
+      ctx.font = 'bold 16px "VT323", monospace';
+      ctx.fillStyle = theme.stripe1;
+      ctx.fillText(`❄ ${theme.badge} ❄`, canvas.width / 2, canvas.height - 34);
+    }
+
+    function downloadPhotoStrip() {
+      const canvas = document.getElementById('photoStripCanvas');
+      const a = document.createElement('a');
+      a.download = `North-Pole-DigiCam-Strip-${Date.now()}.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      showToast('📸 Christmas DigiCam Photo Strip saved!', '🎄');
+    }
+
+    /**
+     * =========================================================================
+     * 9. THREE.JS 3D NORTH POLE TALES SCENE (WAVING / SLEEPING SANTA + REINDEER)
+     * =========================================================================
+     */
+    let threeInitialized = false;
+    let santaGroup, rightArmGroup, headGroup, reindeerGroup, snowPoints;
+    let isDragging3D = false, prevMouseX = 0, cameraAngle = 0.35;
+
+    function initThreeNorthPoleScene() {
+      if (threeInitialized || typeof THREE === 'undefined') return;
+      threeInitialized = true;
+
+      const canvas = document.getElementById('threeSantaCanvas');
+      const container = canvas.parentElement;
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x0b1021, 0.032);
+
+      const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+      camera.position.set(2.5, 2.3, 6.8);
+      camera.lookAt(0, 1.1, 0);
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+      canvas.addEventListener('mousedown', (e) => { isDragging3D = true; prevMouseX = e.clientX; });
+      window.addEventListener('mouseup', () => { isDragging3D = false; });
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging3D) return;
+        cameraAngle -= (e.clientX - prevMouseX) * 0.01;
+        prevMouseX = e.clientX;
+      });
+
+      window.addEventListener('resize', () => {
+        if (!container.clientWidth || !container.clientHeight) return;
+        camera.aspect = container.clientWidth / container.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(container.clientWidth, container.clientHeight);
+      });
+
+      const ambient = new THREE.AmbientLight(0x8899cc, 0.95);
+      scene.add(ambient);
+
+      const moonLight = new THREE.DirectionalLight(0xfff1d0, 1.35);
+      moonLight.position.set(5, 8, 5);
+      scene.add(moonLight);
+
+      const lanternLight = new THREE.PointLight(0xff7b39, 1.8, 10);
+      lanternLight.position.set(-1.8, 1.8, 1.6);
+      scene.add(lanternLight);
+
+      const ground = new THREE.Mesh(
+        new THREE.CylinderGeometry(8.5, 8.5, 0.4, 36),
+        new THREE.MeshStandardMaterial({ color: 0xe8f4f8, roughness: 0.85 })
+      );
+      ground.position.y = -0.2;
+      scene.add(ground);
+
+      const treeGroup = new THREE.Group();
+      treeGroup.position.set(-2.3, 0, -1.2);
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 0.6, 12), new THREE.MeshStandardMaterial({ color: 0x5c3a21 }));
+      trunk.position.y = 0.3;
+      treeGroup.add(trunk);
+
+      const coneColors = [0x14532d, 0x166534, 0x15803d];
+      for (let i = 0; i < 3; i++) {
+        const cone = new THREE.Mesh(
+          new THREE.ConeGeometry(1.05 - i * 0.24, 1.25, 16),
+          new THREE.MeshStandardMaterial({ color: coneColors[i], roughness: 0.7 })
+        );
+        cone.position.y = 1.0 + i * 0.75;
+        treeGroup.add(cone);
+      }
+      const star = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.22),
+        new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xf59e0b, emissiveIntensity: 0.8 })
+      );
+      star.position.y = 3.25;
+      treeGroup.add(star);
+      scene.add(treeGroup);
+
+      santaGroup = new THREE.Group();
+      santaGroup.position.set(-0.4, 0, 0.3);
+
+      const redMat = new THREE.MeshStandardMaterial({ color: 0xe63946, roughness: 0.5 });
+      const whiteMat = new THREE.MeshStandardMaterial({ color: 0xfffdf9, roughness: 0.6 });
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xffd6ba, roughness: 0.5 });
+      const beltMat = new THREE.MeshStandardMaterial({ color: 0x1e142b, roughness: 0.4 });
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xe9c46a, metalness: 0.5, roughness: 0.3 });
+
+      const bootGeo = new THREE.CylinderGeometry(0.18, 0.2, 0.45, 12);
+      const leftBoot = new THREE.Mesh(bootGeo, beltMat);
+      leftBoot.position.set(-0.26, 0.22, 0);
+      const rightBoot = new THREE.Mesh(bootGeo, beltMat);
+      rightBoot.position.set(0.26, 0.22, 0);
+      santaGroup.add(leftBoot, rightBoot);
+
+      const torso = new THREE.Mesh(new THREE.SphereGeometry(0.72, 24, 24), redMat);
+      torso.scale.set(1, 1.15, 0.92);
+      torso.position.y = 1.05;
+      santaGroup.add(torso);
+
+      const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.71, 0.18, 24), beltMat);
+      belt.position.y = 0.95;
+      const buckle = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.24, 0.1), goldMat);
+      buckle.position.set(0, 0.95, 0.66);
+      santaGroup.add(belt, buckle);
+
+      const leftArm = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.17, 0.72, 12), redMat);
+      leftArm.position.set(-0.78, 1.25, 0.1);
+      leftArm.rotation.z = 0.45;
+      santaGroup.add(leftArm);
+
+      rightArmGroup = new THREE.Group();
+      rightArmGroup.position.set(0.68, 1.48, 0.05);
+      const rightArm = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.17, 0.72, 12), redMat);
+      rightArm.position.set(0.25, 0.25, 0);
+      rightArm.rotation.z = -0.75;
+      const mitten = new THREE.Mesh(new THREE.SphereGeometry(0.17, 14, 14), whiteMat);
+      mitten.position.set(0.52, 0.52, 0);
+      rightArmGroup.add(rightArm, mitten);
+      santaGroup.add(rightArmGroup);
+
+      headGroup = new THREE.Group();
+      headGroup.position.set(0, 1.95, 0.05);
+
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.42, 24, 24), skinMat);
+      headGroup.add(head);
+
+      const beard = new THREE.Mesh(new THREE.SphereGeometry(0.44, 20, 20), whiteMat);
+      beard.scale.set(1.02, 1.1, 0.85);
+      beard.position.set(0, -0.18, 0.18);
+      headGroup.add(beard);
+
+      const nose = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 12), redMat);
+      nose.position.set(0, 0.0, 0.42);
+      headGroup.add(nose);
+
+      const eyeMat = new THREE.MeshBasicMaterial({ color: 0x1e142b });
+      const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 10), eyeMat);
+      eyeL.position.set(-0.14, 0.1, 0.38);
+      const eyeR = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 10), eyeMat);
+      eyeR.position.set(0.14, 0.1, 0.38);
+      headGroup.add(eyeL, eyeR);
+
+      const hatTrim = new THREE.Mesh(new THREE.TorusGeometry(0.39, 0.1, 12, 24), whiteMat);
+      hatTrim.rotation.x = Math.PI / 2;
+      hatTrim.position.y = 0.28;
+      const hatCone = new THREE.Mesh(new THREE.ConeGeometry(0.38, 0.78, 20), redMat);
+      hatCone.position.set(-0.08, 0.65, -0.05);
+      hatCone.rotation.z = 0.25;
+      const pomPom = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 12), whiteMat);
+      pomPom.position.set(-0.22, 1.02, -0.08);
+      headGroup.add(hatTrim, hatCone, pomPom);
+
+      santaGroup.add(headGroup);
+      scene.add(santaGroup);
+
+      reindeerGroup = new THREE.Group();
+      reindeerGroup.position.set(1.65, 0, 0.55);
+      reindeerGroup.rotation.y = -0.45;
+
+      const furMat = new THREE.MeshStandardMaterial({ color: 0x8d5524, roughness: 0.75 });
+      const antlerMat = new THREE.MeshStandardMaterial({ color: 0xe9c46a, roughness: 0.5 });
+      const glowNoseMat = new THREE.MeshStandardMaterial({ color: 0xff2a3c, emissive: 0xff1e32, emissiveIntensity: 1.2 });
+
+      const rBody = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.34, 1.05, 16), furMat);
+      rBody.rotation.z = Math.PI / 2;
+      rBody.position.y = 0.75;
+      reindeerGroup.add(rBody);
+
+      const legPositions = [[-0.35, 0.35, 0.18], [-0.35, 0.35, -0.18], [0.35, 0.35, 0.18], [0.35, 0.35, -0.18]];
+      legPositions.forEach(([lx, ly, lz]) => {
+        const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.06, 0.7, 10), furMat);
+        leg.position.set(lx, ly, lz);
+        reindeerGroup.add(leg);
+      });
+
+      const rNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 0.55, 12), furMat);
+      rNeck.position.set(0.45, 1.05, 0);
+      rNeck.rotation.z = -0.35;
+      const rHead = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 16), furMat);
+      rHead.position.set(0.62, 1.32, 0);
+      const rNose = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 12), glowNoseMat);
+      rNose.position.set(0.84, 1.32, 0);
+
+      const antlerL = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.45, 8), antlerMat);
+      antlerL.position.set(0.56, 1.62, 0.12);
+      antlerL.rotation.x = 0.3;
+      const antlerR = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.45, 8), antlerMat);
+      antlerR.position.set(0.56, 1.62, -0.12);
+      antlerR.rotation.x = -0.3;
+
+      reindeerGroup.add(rNeck, rHead, rNose, antlerL, antlerR);
+      scene.add(reindeerGroup);
+
+      const snowGeo = new THREE.BufferGeometry();
+      const snowCount = 260;
+      const positions = new Float32Array(snowCount * 3);
+      for (let i = 0; i < snowCount * 3; i += 3) {
+        positions[i] = (Math.random() - 0.5) * 14;
+        positions[i + 1] = Math.random() * 8;
+        positions[i + 2] = (Math.random() - 0.5) * 14;
+      }
+      snowGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      snowPoints = new THREE.Points(
+        snowGeo,
+        new THREE.PointsMaterial({ color: 0xffffff, size: 0.08, transparent: true, opacity: 0.85 })
+      );
+      scene.add(snowPoints);
+
+      let clock = 0;
+      function animate3D() {
+        requestAnimationFrame(animate3D);
+        clock += 0.03;
+
+        camera.position.x = Math.sin(cameraAngle) * 6.8;
+        camera.position.z = Math.cos(cameraAngle) * 6.8;
+        camera.lookAt(0.2, 1.15, 0);
+
+        const posAttr = snowPoints.geometry.attributes.position;
+        for (let i = 1; i < posAttr.array.length; i += 3) {
+          posAttr.array[i] -= 0.025;
+          if (posAttr.array[i] < 0) posAttr.array[i] = 8;
+        }
+        posAttr.needsUpdate = true;
+
+        if (state.santaPose === 'wave') {
+          santaGroup.rotation.z = 0;
+          santaGroup.position.y = Math.abs(Math.sin(clock * 1.4)) * 0.06;
+          rightArmGroup.rotation.z = Math.sin(clock * 3.8) * 0.45;
+          headGroup.rotation.z = Math.sin(clock * 1.5) * 0.08;
+          headGroup.rotation.x = 0;
+          reindeerGroup.position.y = Math.abs(Math.sin(clock * 2)) * 0.08;
+        } else if (state.santaPose === 'sleep') {
+          santaGroup.position.y = 0;
+          rightArmGroup.rotation.z = -0.85;
+          headGroup.rotation.x = 0.34 + Math.sin(clock * 1.2) * 0.05;
+          headGroup.rotation.z = 0.18;
+          reindeerGroup.position.y = 0;
+        } else if (state.santaPose === 'reindeer') {
+          reindeerGroup.position.y = 0.35 + Math.sin(clock * 3.2) * 0.28;
+          reindeerGroup.rotation.z = Math.sin(clock * 3.2) * 0.14;
+          rightArmGroup.rotation.z = Math.sin(clock * 4) * 0.5;
+          headGroup.rotation.x = -0.1;
+        }
+
+        renderer.render(scene, camera);
+      }
+      animate3D();
+    }
+
+    function setSantaPose(pose) {
+      state.santaPose = pose;
+      document.querySelectorAll('.pose-btn').forEach(btn => {
+        const active = btn.dataset.pose === pose;
+        btn.className = active
+          ? 'pose-btn bg-coral text-white border border-champagne text-[11px] font-bold px-2.5 py-1 rounded-xl shadow-xs transition'
+          : 'pose-btn bg-midnight/85 hover:bg-slate-800 text-slate-200 border border-slate-600 text-[11px] font-bold px-2.5 py-1 rounded-xl transition';
+      });
+
+      const captions = {
+        wave: '👋 Santa is waving warmly beside Rudolph & the glowing North Pole pine!',
+        sleep: '😴 Shhh... Santa is taking a cozy fireside nap after reading Christmas wishes!',
+        reindeer: '🦌 Rudolph is practicing midnight leaps under the Northern Lights!'
+      };
+      document.getElementById('sceneStatusCaption').textContent = captions[pose] || captions.wave;
+    }
+
+    function renderNorthPoleTalesUI() {
+      const grid = document.getElementById('storySelectorGrid');
+      grid.innerHTML = '';
+      NORTH_POLE_TALES.forEach((tale, idx) => {
+        const active = idx === state.activeStoryIndex;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = active
+          ? 'text-left bg-coral text-white border-2 border-champagne rounded-2xl p-2.5 shadow-xs transition'
+          : 'text-left bg-midnight/85 hover:bg-slate-800 text-slate-200 border border-slate-600 rounded-2xl p-2.5 transition';
+        btn.innerHTML = `
+          <div class="text-[11px] font-bold line-clamp-1">${tale.title}</div>
+          <div class="text-[10px] opacity-80 mt-0.5">🎧 ${tale.duration}</div>
+        `;
+        btn.addEventListener('click', () => selectNorthPoleTale(idx, true));
+        grid.appendChild(btn);
+      });
+
+      const activeTale = NORTH_POLE_TALES[state.activeStoryIndex];
+      document.getElementById('activeStoryTitle').textContent = activeTale.title;
+      document.getElementById('activeStoryDuration').textContent = activeTale.duration;
+      document.getElementById('activeStoryText').textContent = activeTale.text;
+      document.getElementById('activeStoryMoral').textContent = activeTale.moral;
+      setSantaPose(activeTale.pose);
+    }
+
+    function selectNorthPoleTale(index, autoSpeak = false) {
+      state.activeStoryIndex = index;
+      renderNorthPoleTalesUI();
+      if (autoSpeak) {
+        const tale = NORTH_POLE_TALES[index];
+        getAudioContext();
+        playSleighBellChime();
+        speakAsSanta(`${tale.title}. ${tale.text} ${tale.moral}`);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 10. VIEW SWITCHING, VOICE INPUT & WISH SCROLL DOWNLOADER
+     * =========================================================================
+     */
+    function switchMainView(viewName) {
+      const chatView = document.getElementById('chatView');
+      const talesView = document.getElementById('talesView');
+      const tabChat = document.getElementById('tabChatBtn');
+      const tabTales = document.getElementById('tabTalesBtn');
+
+      if (viewName === 'tales') {
+        chatView.classList.add('hidden');
+        talesView.classList.remove('hidden');
+        talesView.classList.add('flex');
+
+        tabTales.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-coral text-white shadow-xs transition';
+        tabChat.className = 'px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+
+        renderNorthPoleTalesUI();
+        setTimeout(() => initThreeNorthPoleScene(), 50);
+      } else {
+        talesView.classList.add('hidden');
+        talesView.classList.remove('flex');
+        chatView.classList.remove('hidden');
+
+        tabChat.className = 'px-3 py-1 rounded-lg text-xs font-bold bg-coral text-white shadow-xs transition';
+        tabTales.className = 'px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+      }
+    }
+
+    function initVoiceRecognition() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const micBtn = document.getElementById('micBtn');
+      const banner = document.getElementById('voiceStatusBanner');
+      const bannerText = document.getElementById('voiceStatusText');
+      const stopBtn = document.getElementById('stopVoiceBtn');
+      const wishInput = document.getElementById('wishInput');
+
+      if (!SpeechRec) {
+        micBtn.addEventListener('click', () => {
+          showToast('🎙️ Voice input is supported in Chrome/Edge—type your question below!', '🍬');
+        });
+        return;
+      }
+
+      const recognition = new SpeechRec();
+      recognition.lang = 'en-US';
+      recognition.interimResults = true;
+
+      recognition.onstart = () => {
+        state.isListening = true;
+        micBtn.classList.add('mic-listening');
+        banner.classList.remove('hidden');
+        banner.classList.add('flex');
+        bannerText.textContent = '🎙️ Listening... speak your question or wish!';
+      };
+
+      recognition.onresult = (event) => {
+        let text = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          text += event.results[i][0].transcript;
+        }
+        wishInput.value = text;
+        bannerText.textContent = `🎙️ Hearing: "${text}"`;
+      };
+
+      recognition.onerror = () => stopVoiceUI();
+      recognition.onend = () => stopVoiceUI();
+
+      function stopVoiceUI() {
+        state.isListening = false;
+        micBtn.classList.remove('mic-listening');
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }
+
+      micBtn.addEventListener('click', () => {
+        if (state.isListening) recognition.stop();
+        else { try { recognition.start(); } catch (_) { recognition.stop(); } }
+      });
+
+      stopBtn.addEventListener('click', () => {
+        if (state.isListening) recognition.stop();
+      });
+    }
+
+    function openWishScrollModal(entry) {
+      state.activeScrollEntry = entry;
+      document.getElementById('scrollDateText').textContent = `Recorded ${entry.dateStr} • Midnight North Pole Desk`;
+      document.getElementById('scrollWishText').textContent = `“${entry.userWish}”`;
+      document.getElementById('scrollReplyHtml').innerHTML = formatStructuredReply(entry.santaReply, true);
+
+      const modal = document.getElementById('scrollModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      playSleighBellChime();
+    }
+
+    function downloadWishScrollPng() {
+      if (!state.activeScrollEntry) return;
+      const entry = state.activeScrollEntry;
+      const canvas = document.createElement('canvas');
+      canvas.width = 960;
+      canvas.height = 1120;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = '#FDF6E7';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const stripes = ['#E63946', '#FFFDF9', '#2A9D8F', '#FFFDF9'];
+      for (let i = 0; i < 40; i++) {
+        ctx.fillStyle = stripes[i % stripes.length];
+        ctx.fillRect(i * 24, 0, 24, 16);
+        ctx.fillRect(i * 24, canvas.height - 16, 24, 16);
+      }
+
+      ctx.strokeStyle = '#8D5524';
+      ctx.lineWidth = 5;
+      ctx.strokeRect(32, 32, canvas.width - 64, canvas.height - 64);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#E63946';
+      ctx.font = 'bold 18px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('NORTH POLE STARLIGHT POSTAL AUTHORITY', 480, 95);
+
+      ctx.fillStyle = '#3B2314';
+      ctx.font = 'bold 42px "Fredoka", sans-serif';
+      ctx.fillText('Official North Pole Wish Scroll', 480, 146);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#3B2314';
+      ctx.font = 'italic 600 20px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText(`Question: “${entry.userWish.slice(0, 72)}”`, 85, 220);
+
+      const cleanLines = entry.santaReply.replace(/\*\*/g, '').split('\n').map(l => l.trim()).filter(Boolean);
+      let y = 285;
+      ctx.font = '500 19px "Plus Jakarta Sans", sans-serif';
+      for (const line of cleanLines) {
+        if (y > 900) break;
+        const words = line.split(/\s+/);
+        let cur = '';
+        for (const w of words) {
+          if (ctx.measureText(cur + w).width > 780) {
+            ctx.fillText(cur.trim(), 85, y);
+            cur = w + ' ';
+            y += 28;
+          } else {
+            cur += w + ' ';
+          }
+        }
+        if (cur.trim()) {
+          ctx.fillText(cur.trim(), 85, y);
+          y += 34;
+        }
+      }
+
+      ctx.beginPath();
+      ctx.arc(150, 1005, 48, 0, Math.PI * 2);
+      ctx.fillStyle = '#F4A261';
+      ctx.fill();
+      ctx.strokeStyle = '#8D5524';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#3B2314';
+      ctx.font = 'bold 14px "Fredoka", sans-serif';
+      ctx.fillText('SANTA', 150, 1002);
+      ctx.fillText('APPROVED', 150, 1018);
+
+      ctx.textAlign = 'left';
+      ctx.font = 'bold 26px "Fredoka", sans-serif';
+      ctx.fillText('Signed, Santa Claus • North Pole', 220, 1012);
+
+      const a = document.createElement('a');
+      a.download = `North-Pole-Wish-Scroll-${Date.now()}.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      showToast('🖼️ Official Wish Scroll downloaded!', '📜');
+    }
+
+    let toastTimeout = null;
+    function showToast(message, icon = '🎄') {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastText').textContent = message;
+      document.getElementById('toastIcon').textContent = icon;
+      banner.classList.remove('hidden');
+      banner.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }, 3400);
+    }
+
+    function selectMode(newMode) {
+      state.mode = newMode;
+      document.querySelectorAll('.mode-pill').forEach(btn => {
+        const active = btn.dataset.mode === newMode;
+        btn.className = active
+          ? 'mode-pill inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold border-2 border-champagne bg-coral text-white shadow-pill transition'
+          : 'mode-pill inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold border border-slate-600 bg-midnight/80 hover:bg-slate-800 text-slate-200 transition';
+      });
+      document.getElementById('wishInput').placeholder = CATEGORIES[newMode].placeholder;
+    }
+
+    async function processWish(text, mode) {
+      if (state.isThinking) return;
+      state.isThinking = true;
+      getAudioContext();
+      appendUserMessage(text, mode);
+
+      const indicator = document.getElementById('thinkingIndicator');
+      indicator.classList.remove('hidden');
+      indicator.classList.add('flex');
+
+      await new Promise(r => setTimeout(r, 480));
+      const reply = generateSmartSantaReply(text, mode);
+
+      state.conversationHistory.push({ role: 'user', text }, { role: 'santa', text: reply });
+      refreshStatusBadges();
+
+      indicator.classList.add('hidden');
+      indicator.classList.remove('flex');
+      state.isThinking = false;
+
+      appendSantaMessage(reply, text, mode, false);
+    }
+
+    function submitWish(rawText) {
+      const trimmed = rawText.trim();
+      const input = document.getElementById('wishInput');
+      if (!trimmed) {
+        input.classList.remove('shake-input');
+        void input.offsetWidth;
+        input.classList.add('shake-input');
+        showToast('🍬 Type or speak a question or wish first!', '✍️');
+        input.focus();
+        return;
+      }
+      input.value = '';
+      processWish(trimmed, state.mode);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateCountdown();
+      setInterval(updateCountdown, 30000);
+
+      initBackgroundCanvas();
+      initVoiceRecognition();
+      refreshStatusBadges();
+      renderInitialWelcome();
+
+      document.querySelectorAll('.mode-pill').forEach(btn => {
+        btn.addEventListener('click', () => selectMode(btn.dataset.mode));
+      });
+
+      document.querySelectorAll('.demo-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const item = QUICK_PROMPTS[chip.dataset.demo];
+          if (!item) return;
+          selectMode(item.mode);
+          submitWish(item.text);
+        });
+      });
+
+      document.getElementById('wishForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        submitWish(document.getElementById('wishInput').value);
+      });
+
+      document.getElementById('tabChatBtn').addEventListener('click', () => switchMainView('chat'));
+      document.getElementById('tabTalesBtn').addEventListener('click', () => switchMainView('tales'));
+      document.getElementById('quickTalesShortcutBtn').addEventListener('click', () => switchMainView('tales'));
+      document.getElementById('backToChatFrom3dBtn').addEventListener('click', () => switchMainView('chat'));
+
+      document.querySelectorAll('.pose-btn').forEach(btn => {
+        btn.addEventListener('click', () => setSantaPose(btn.dataset.pose));
+      });
+      document.getElementById('narrateTaleBtn').addEventListener('click', () => {
+        const tale = NORTH_POLE_TALES[state.activeStoryIndex];
+        getAudioContext();
+        playSleighBellChime();
+        speakAsSanta(`${tale.title}. ${tale.text} ${tale.moral}`);
+      });
+      document.getElementById('stopTaleBtn').addEventListener('click', () => {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        setSantaSpeakingVisuals(false);
+      });
+
+      document.getElementById('openPhotoboothBtn').addEventListener('click', openPhotoboothModal);
+      document.getElementById('closePhotoboothBtn').addEventListener('click', closePhotoboothModal);
+      document.getElementById('snapSingleBtn').addEventListener('click', captureSingleFrame);
+      document.getElementById('snapBurst4Btn').addEventListener('click', captureBurst4);
+      document.getElementById('clearStripBtn').addEventListener('click', () => {
+        state.boothPhotos = [];
+        document.getElementById('boothShotCounter').textContent = 'SHOTS: 0 / 4';
+        renderPhotoStrip();
+      });
+      document.getElementById('boothBorderSelect').addEventListener('change', renderPhotoStrip);
+      document.getElementById('downloadStripBtn').addEventListener('click', downloadPhotoStrip);
+
+      document.getElementById('soundToggleBtn').addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        document.getElementById('soundIcon').textContent = state.soundEnabled ? '🔔' : '🔕';
+        document.getElementById('soundText').textContent = state.soundEnabled ? 'Santa Voice: On' : 'Santa Voice: Off';
+        if (state.soundEnabled) playSleighBellChime();
+        else if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          setSantaSpeakingVisuals(false);
+        }
+      });
+
+      document.getElementById('resetChatBtn').addEventListener('click', () => {
+        state.conversationHistory = [];
+        refreshStatusBadges();
+        document.getElementById('chatFeed').innerHTML = '';
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        setSantaSpeakingVisuals(false);
+        renderInitialWelcome();
+        showToast('🔄 Fresh wish thread started!', '📮');
+      });
+
+      document.getElementById('candyJarBtn').addEventListener('click', (e) => {
+        state.candiesGrabbed += 1;
+        refreshStatusBadges();
+        getAudioContext();
+        playSleighBellChime();
+        const rect = e.currentTarget.getBoundingClientRect();
+        spawnCandyBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        const fortune = CANDY_FORTUNES[(state.candiesGrabbed - 1) % CANDY_FORTUNES.length];
+        showToast(fortune, '🍭');
+      });
+      document.getElementById('musicBoxBtn').addEventListener('click', toggleMusicBox);
+
+      document.getElementById('closeScrollModalBtn').addEventListener('click', () => {
+        document.getElementById('scrollModal').classList.add('hidden');
+        document.getElementById('scrollModal').classList.remove('flex');
+      });
+      document.getElementById('downloadPngBtn').addEventListener('click', downloadWishScrollPng);
+    });
+  </script>
+</body>
+</html>
